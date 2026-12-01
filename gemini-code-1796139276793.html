@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jasa Profesional Aplikasi AutoCAD dan QGIS | Muhammad Ariel Al Hasbi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#F97316',
+              orangeHover: '#EA580C',
+              dark: '#0F172A',
+              lightDark: '#1E293B',
+              border: '#E2E8F0',
+              bgLight: '#FAFAFA'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-btn.active {
+      color: #F97316;
+      border-bottom: 2px solid #F97316;
+      font-weight: 700;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #F1F5F9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <a href="#" onclick="switchPage('home')" class="flex items-center space-x-3 group">
+          <div class="w-10 h-10 bg-brand-orange rounded-lg flex items-center justify-center text-white font-mono font-bold text-xl shadow-md group-hover:bg-brand-orangeHover transition-all">
+            AH
+          </div>
+          <div>
+            <span class="block font-bold text-slate-900 text-lg leading-tight tracking-tight">ARIEL<span class="text-brand-orange">.CAD&GIS</span></span>
+            <span class="block text-xs font-medium text-slate-500 uppercase tracking-wider">Muhammad Ariel Al Hasbi</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+          <button onclick="switchPage('home')" id="nav-home" class="nav-btn active py-2 hover:text-brand-orange transition-all">Home</button>
+          <button onclick="switchPage('profil')" id="nav-profil" class="nav-btn py-2 hover:text-brand-orange transition-all">Profil</button>
+          <button onclick="switchPage('layanan')" id="nav-layanan" class="nav-btn py-2 hover:text-brand-orange transition-all">Layanan & Biaya</button>
+          <button onclick="switchPage('portofolio')" id="nav-portofolio" class="nav-btn py-2 hover:text-brand-orange transition-all">Portofolio</button>
+          <button onclick="switchPage('artikel')" id="nav-artikel" class="nav-btn py-2 hover:text-brand-orange transition-all">Artikel</button>
+          <button onclick="switchPage('kontak')" id="nav-kontak" class="nav-btn py-2 hover:text-brand-orange transition-all">Kontak</button>
+        </nav>
+
+        <!-- CTA Button Desktop -->
+        <div class="hidden md:flex items-center space-x-4">
+          <a href="https://wa.me/6281234567890?text=Halo%20Muhammad%20Ariel,%20saya%20ingin%20konsultasi%20proyek%20AutoCAD/QGIS" target="_blank" class="inline-flex items-center space-x-2 bg-brand-dark hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-all shadow">
+            <i class="fab fa-whatsapp text-emerald-400 text-sm"></i>
+            <span>Konsultasi Proyek</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-orange focus:outline-none p-2">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+      <button onclick="switchPage('home')" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-orange border-b border-slate-100">Home</button>
+      <button onclick="switchPage('profil')" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-orange border-b border-slate-100">Profil</button>
+      <button onclick="switchPage('layanan')" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-orange border-b border-slate-100">Layanan & Biaya</button>
+      <button onclick="switchPage('portofolio')" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-orange border-b border-slate-100">Portofolio</button>
+      <button onclick="switchPage('artikel')" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-orange border-b border-slate-100">Artikel</button>
+      <button onclick="switchPage('kontak')" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-orange">Kontak</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-grow">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-b from-white via-slate-50 to-[#FAFAFA] pt-12 pb-20 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center space-x-2 bg-brand-orange/10 border border-brand-orange/30 text-brand-orange px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide">
+                <i class="fas fa-certificate text-xs"></i>
+                <span>Layanan Profesional Drafting & GIS</span>
+              </div>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight">
+                Jasa Gambar Kerja <span class="text-brand-orange">AutoCAD 2D</span> & Pemetaan <span class="text-brand-orange">QGIS</span> Presisi
+              </h1>
+              <p class="text-slate-600 text-lg leading-relaxed max-w-2xl">
+                Solusi pembuatan gambar kerja teknik 2D terstandarisasi serta analisis spasial dan geospasial berkualitas tinggi untuk kontraktor, konsultan perencana, instansi, dan akademisi.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-4">
+                <button onclick="switchPage('layanan')" class="bg-brand-orange hover:bg-brand-orangeHover text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-brand-orange/20 transition-all flex items-center space-x-2">
+                  <span>Lihat Paket & Harga</span>
+                  <i class="fas fa-arrow-right text-xs"></i>
+                </button>
+                <button onclick="switchPage('portofolio')" class="bg-white hover:bg-slate-100 text-slate-800 font-bold px-7 py-3.5 rounded-xl border border-slate-300 transition-all">
+                  Jelajahi Portofolio
+                </button>
+              </div>
+              <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200">
+                <div>
+                  <div class="font-bold text-2xl text-brand-dark font-mono">100%</div>
+                  <div class="text-xs text-slate-500 font-medium">Standar Layering DWG</div>
+                </div>
+                <div>
+                  <div class="font-bold text-2xl text-brand-dark font-mono">UTM / GEO</div>
+                  <div class="text-xs text-slate-500 font-medium">Sistem Koordinat QGIS</div>
+                </div>
+                <div>
+                  <div class="font-bold text-2xl text-brand-dark font-mono">A3 / A1</div>
+                  <div class="text-xs text-slate-500 font-medium">Layout Siap Cetak</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Graphics Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-brand-dark rounded-2xl p-6 shadow-2xl text-white relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-brand-orange/20 rounded-full blur-3xl"></div>
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                  </div>
+                  <span class="font-mono text-xs text-slate-400">Software Integration.dwg/.shp</span>
+                </div>
+                
+                <div class="space-y-4">
+                  <!-- AutoCAD Feature Card -->
+                  <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 hover:border-brand-orange transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                      <div class="w-8 h-8 rounded-lg bg-red-600/20 text-red-500 flex items-center justify-center font-bold text-sm">CAD</div>
+                      <div>
+                        <h4 class="font-bold text-sm text-white">AutoCAD 2D Drafting</h4>
+                        <p class="text-xs text-slate-400">Gambar Kerja, Denah, Potongan & Detail</p>
+                      </div>
+                    </div>
+                    <div class="text-[11px] font-mono text-slate-300 bg-slate-900/60 p-2 rounded border border-slate-800">
+                      Layering Standard • Dimensioning • Hatching • Title Block Layout
+                    </div>
+                  </div>
+
+                  <!-- QGIS Feature Card -->
+                  <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 hover:border-brand-orange transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                      <div class="w-8 h-8 rounded-lg bg-emerald-600/20 text-emerald-400 flex items-center justify-center font-bold text-sm">GIS</div>
+                      <div>
+                        <h4 class="font-bold text-sm text-white">QGIS Spatial & Mapping</h4>
+                        <p class="text-xs text-slate-400">Peta Tematik, Kontur & Digitasi Geospasial</p>
+                      </div>
+                    </div>
+                    <div class="text-[11px] font-mono text-slate-300 bg-slate-900/60 p-2 rounded border border-slate-800">
+                      Shapefile (.SHP) • DEM Contour • Layout Peta • Buffer Analysis
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                  <span class="flex items-center"><i class="fas fa-check-circle text-brand-orange mr-1.5"></i> Respon Cepat</span>
+                  <span class="flex items-center"><i class="fas fa-check-circle text-brand-orange mr-1.5"></i> Revisi Terstruktur</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Services Summary Section -->
+      <div class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-2">Layanan Utama</h2>
+            <h3 class="text-3xl font-extrabold text-brand-dark">Fokus Layanan Teknis & Geospasial</h3>
+            <p class="text-slate-600 mt-2 text-sm">Hasil pengerjaan dikerjakan secara teliti dengan standar teknis tinggi.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-[#FAFAFA] rounded-2xl p-8 border border-slate-200 hover:shadow-xl transition-all relative overflow-hidden group">
+              <div class="absolute top-0 right-0 w-2 h-full bg-brand-orange"></div>
+              <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-brand-orange text-2xl mb-6 font-bold">
+                <i class="fas fa-drafting-compass"></i>
+              </div>
+              <h4 class="text-2xl font-bold text-brand-dark mb-3">Gambar Kerja 2D AutoCAD</h4>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                Pembuatan gambar arsitektur dan struktur 2D presisi tinggi lengkap dengan notasi dimensi, hatching, legenda, dan title block standar industri.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 font-medium mb-6">
+                <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2 text-xs"></i> Denah, Tampak, Potongan Bangunan</li>
+                <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2 text-xs"></i> Gambar Detail Fondasi, Kolom, & Pembesian</li>
+                <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2 text-xs"></i> Site Plan & Layout Situasi</li>
+              </ul>
+              <button onclick="switchPage('layanan')" class="inline-flex items-center text-sm font-bold text-brand-orange hover:text-brand-orangeHover">
+                <span>Cek Harga AutoCAD</span>
+                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+              </button>
+            </div>
+
+            <div class="bg-[#FAFAFA] rounded-2xl p-8 border border-slate-200 hover:shadow-xl transition-all relative overflow-hidden group">
+              <div class="absolute top-0 right-0 w-2 h-full bg-brand-dark"></div>
+              <div class="w-12 h-12 bg-slate-200 rounded-xl flex items-center justify-center text-brand-dark text-2xl mb-6 font-bold">
+                <i class="fas fa-map-marked-alt"></i>
+              </div>
+              <h4 class="text-2xl font-bold text-brand-dark mb-3">Pemetaan & Spasial QGIS</h4>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                Pengolahan data spasial geospasial, pembuatan peta tematik wilayah, analisis kontur DEM, serta digitasi koordinat lokasi berbasis GIS.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 font-medium mb-6">
+                <li class="flex items-center"><i class="fas fa-check text-brand-dark mr-2 text-xs"></i> Peta Administrasi & Guna Lahan</li>
+                <li class="flex items-center"><i class="fas fa-check text-brand-dark mr-2 text-xs"></i> Analisis Topografi & Garis Kontur</li>
+                <li class="flex items-center"><i class="fas fa-check text-brand-dark mr-2 text-xs"></i> Digitasi Vektor (Polygon, Line, Point)</li>
+              </ul>
+              <button onclick="switchPage('layanan')" class="inline-flex items-center text-sm font-bold text-brand-dark hover:text-slate-700">
+                <span>Cek Harga QGIS</span>
+                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PROFIL -->
+    <section id="page-profil" class="page-section">
+      <div class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-2">Profil Profesional</h2>
+            <h3 class="text-3xl font-extrabold text-brand-dark">Muhammad Ariel Al Hasbi</h3>
+            <p class="text-slate-600 text-sm mt-2">Drafter & Analis Geospasial Profesional</p>
+          </div>
+
+          <div class="bg-[#FAFAFA] rounded-2xl border border-slate-200 p-8 md:p-10 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-4 text-center">
+                <div class="w-40 h-40 bg-brand-dark rounded-2xl mx-auto flex items-center justify-center text-white text-5xl font-mono font-bold shadow-xl border-4 border-white">
+                  AH
+                </div>
+                <h4 class="mt-4 font-bold text-slate-900">Muhammad Ariel Al Hasbi</h4>
+                <span class="inline-block bg-brand-orange/10 text-brand-orange text-xs font-bold px-3 py-1 rounded-full mt-1">AutoCAD & QGIS Specialist</span>
+              </div>
+
+              <div class="md:col-span-8 space-y-4">
+                <h4 class="text-xl font-bold text-brand-dark border-b border-slate-200 pb-2">Komitmen Kualitas & Standar Pengerjaan</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Saya menyediakan jasa teknis penggambaran 2D dan analisis GIS yang dikerjakan secara cermat dan sistematis. Setiap pengerjaan disesuaikan dengan kebutuhan teknis proyek, baik untuk kejelasan konstruksi di lapangan maupun penyajian data wilayah yang presisi.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <div class="text-brand-orange font-bold text-sm mb-1"><i class="fas fa-layer-group mr-1.5"></i> Standar AutoCAD</div>
+                    <p class="text-xs text-slate-500">Struktur layer rapi, ketebalan garis (lineweight) standar cetak, serta tata letak dimensi yang jelas.</p>
+                  </div>
+                  <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <div class="text-brand-dark font-bold text-sm mb-1"><i class="fas fa-globe-asia mr-1.5"></i> Standar QGIS</div>
+                    <p class="text-xs text-slate-500">Sistem referensi spasial (CRS) akurat, atribut data terstruktur, dan layout peta sesuai standar kartografi.</p>
+                  </div>
+                </div>
+
+                <div class="pt-4 flex flex-wrap gap-2">
+                  <span class="bg-slate-200 text-slate-800 text-xs font-mono font-semibold px-3 py-1 rounded-md">AutoCAD 2D</span>
+                  <span class="bg-slate-200 text-slate-800 text-xs font-mono font-semibold px-3 py-1 rounded-md">QGIS Desktop</span>
+                  <span class="bg-slate-200 text-slate-800 text-xs font-mono font-semibold px-3 py-1 rounded-md">Spatial Analysis</span>
+                  <span class="bg-slate-200 text-slate-800 text-xs font-mono font-semibold px-3 py-1 rounded-md">Digitasi GIS</span>
+                  <span class="bg-slate-200 text-slate-800 text-xs font-mono font-semibold px-3 py-1 rounded-md">Layout Layouting</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: LAYANAN & BIAYA -->
+    <section id="page-layanan" class="page-section">
+      <div class="py-16 bg-[#FAFAFA] border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-2">Transparan & Terjangkau</h2>
+            <h3 class="text-3xl font-extrabold text-brand-dark">Paket Layanan & Estimasi Biaya</h3>
+            <p class="text-slate-600 text-sm mt-2">Pilih paket sesuai skala kebutuhan proyek Anda atau gunakan kalkulator di bawah ini.</p>
+          </div>
+
+          <!-- Pricing Table Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <!-- Paket 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm flex flex-col justify-between hover:border-slate-400 transition-all">
+              <div>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Dasar</span>
+                <h4 class="text-xl font-bold text-brand-dark">AutoCAD 2D Simple</h4>
+                <p class="text-xs text-slate-500 mt-1 mb-6">Cocok untuk sketsa sederhana, redrafting, atau gambar tugas.</p>
+                <div class="text-3xl font-extrabold text-brand-dark mb-6 font-mono">
+                  Rp 50.000 <span class="text-xs font-normal text-slate-500">/ lembar</span>
+                </div>
+                <ul class="space-y-3 text-xs text-slate-600 mb-8">
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> Gambar Denah Sederhana</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> Format Output PDF & JPG</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> File Master .DWG</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> Max 2x Revisi Minor</li>
+                </ul>
+              </div>
+              <button onclick="switchPage('kontak')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-xl text-xs transition-all">
+                Pilih Paket
+              </button>
+            </div>
+
+            <!-- Paket 2 (Featured) -->
+            <div class="bg-white rounded-2xl border-2 border-brand-orange p-8 shadow-xl flex flex-col justify-between relative">
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-orange text-white text-[10px] font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+                Paling Populer
+              </div>
+              <div>
+                <span class="text-xs font-bold text-brand-orange uppercase tracking-wider block mb-2">Lengkap</span>
+                <h4 class="text-xl font-bold text-brand-dark">Gambar Kerja Konstruksi</h4>
+                <p class="text-xs text-slate-500 mt-1 mb-6">Paket lengkap gambar kerja teknis siap cetak (A3/A1).</p>
+                <div class="text-3xl font-extrabold text-brand-dark mb-6 font-mono">
+                  Rp 120.000 <span class="text-xs font-normal text-slate-500">/ lembar</span>
+                </div>
+                <ul class="space-y-3 text-xs text-slate-600 mb-8">
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> Denah, Tampak, & Potongan Detail</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> Layering Standard Terstruktur</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> Kop / Title Block Resmi</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-2"></i> Max 4x Revisi</li>
+                </ul>
+              </div>
+              <button onclick="switchPage('kontak')" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-white font-bold py-3 rounded-xl text-xs transition-all shadow-md">
+                Pilih Paket
+              </button>
+            </div>
+
+            <!-- Paket 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm flex flex-col justify-between hover:border-slate-400 transition-all">
+              <div>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">GIS / Geospasial</span>
+                <h4 class="text-xl font-bold text-brand-dark">Pemetaan QGIS</h4>
+                <p class="text-xs text-slate-500 mt-1 mb-6">Pembuatan peta tematik, digitasi, dan analisis peta wilayah.</p>
+                <div class="text-3xl font-extrabold text-brand-dark mb-6 font-mono">
+                  Rp 150.000 <span class="text-xs font-normal text-slate-500">/ peta</span>
+                </div>
+                <ul class="space-y-3 text-xs text-slate-600 mb-8">
+                  <li class="flex items-center"><i class="fas fa-check text-brand-dark mr-2"></i> Layout Peta Standar Kartografi</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-dark mr-2"></i> File Shapefile (.SHP) & GeoTIFF</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-dark mr-2"></i> Export PDF Hi-Res & PNG</li>
+                  <li class="flex items-center"><i class="fas fa-check text-brand-dark mr-2"></i> Re-projection Koordinat (UTM)</li>
+                </ul>
+              </div>
+              <button onclick="switchPage('kontak')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-xl text-xs transition-all">
+                Pilih Paket
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Estimator -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 max-w-3xl mx-auto shadow-sm">
+            <h4 class="text-lg font-bold text-brand-dark mb-4 flex items-center">
+              <i class="fas fa-calculator text-brand-orange mr-2"></i> Hitung Estimasi Biaya Proyek
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Layanan</label>
+                <select id="calc-service" onchange="calculateTotal()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                  <option value="50000">AutoCAD 2D Simple (Rp 50k/lembar)</option>
+                  <option value="120000" selected>Gambar Kerja Konstruksi (Rp 120k/lembar)</option>
+                  <option value="150000">Pemetaan QGIS (Rp 150k/peta)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah (Lembar / Peta)</label>
+                <input type="number" id="calc-qty" value="1" min="1" onchange="calculateTotal()" onkeyup="calculateTotal()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-brand-orange focus:outline-none">
+              </div>
+            </div>
+            <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="block text-[10px] text-slate-400 uppercase font-mono">Estimasi Total Biaya</span>
+                <span id="calc-result" class="text-2xl font-extrabold text-brand-orange font-mono">Rp 120.000</span>
+              </div>
+              <button onclick="orderFromCalc()" class="bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-all">
+                Pesan Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: PORTOFOLIO -->
+    <section id="page-portofolio" class="page-section">
+      <div class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <h2 class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-2">Galeri Hasil Karya</h2>
+            <h3 class="text-3xl font-extrabold text-brand-dark">Portofolio AutoCAD & QGIS</h3>
+            <p class="text-slate-600 text-sm mt-2">Klik pada item untuk melihat rincian gambar kerja dan peta geospasial.</p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex justify-center space-x-2 mb-10">
+            <button onclick="filterPortfolio('all')" class="port-filter-btn bg-brand-dark text-white text-xs font-bold px-4 py-2 rounded-lg">Semua</button>
+            <button onclick="filterPortfolio('cad')" class="port-filter-btn bg-slate-100 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg hover:bg-slate-200">AutoCAD 2D</button>
+            <button onclick="filterPortfolio('qgis')" class="port-filter-btn bg-slate-100 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg hover:bg-slate-200">QGIS Pemetaan</button>
+          </div>
+
+          <!-- Portfolio Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Item 1: CAD -->
+            <div class="port-item cad bg-[#FAFAFA] rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all group">
+              <div class="h-48 bg-slate-800 relative flex items-center justify-center p-4">
+                <div class="border border-dashed border-slate-600 w-full h-full rounded flex items-center justify-center text-slate-400 font-mono text-xs">
+                  [Preview CAD: Denah Rumah 2 Lantai]
+                </div>
+                <div class="absolute inset-0 bg-brand-dark/80 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
+                  <button onclick="openLightbox('Gambar Kerja Denah AutoCAD 2D', 'Detail denah arsitektur lengkap dengan dimensi, layering DWG, dan notasi standar.')" class="bg-brand-orange text-white text-xs font-bold px-4 py-2 rounded-lg">
+                    Lihat Detail
+                  </button>
+                </div>
+              </div>
+              <div class="p-6">
+                <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block mb-1">AutoCAD 2D</span>
+                <h4 class="font-bold text-brand-dark text-base">Gambar Kerja Denah Arsitektur</h4>
+                <p class="text-xs text-slate-500 mt-2">Penggambaran denah lantai 1 & 2 lengkap dengan sistem layering terstruktur.</p>
+              </div>
+            </div>
+
+            <!-- Item 2: QGIS -->
+            <div class="port-item qgis bg-[#FAFAFA] rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all group">
+              <div class="h-48 bg-slate-900 relative flex items-center justify-center p-4">
+                <div class="border border-dashed border-emerald-800 w-full h-full rounded flex items-center justify-center text-emerald-500 font-mono text-xs">
+                  [Preview QGIS: Peta Tematik Wilayah]
+                </div>
+                <div class="absolute inset-0 bg-brand-dark/80 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
+                  <button onclick="openLightbox('Peta Tematik Guna Lahan QGIS', 'Analisis dan pemetaan tata guna lahan berbasis data vektor SHP dan layout standar kartografi.')" class="bg-brand-orange text-white text-xs font-bold px-4 py-2 rounded-lg">
+                    Lihat Detail
+                  </button>
+                </div>
+              </div>
+              <div class="p-6">
+                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider block mb-1">QGIS Spasial</span>
+                <h4 class="font-bold text-brand-dark text-base">Peta Tata Guna Lahan Wilayah</h4>
+                <p class="text-xs text-slate-500 mt-2">Pemetaan zona guna lahan lengkap dengan legenda, skala grafik, dan sistem koordinat UTM.</p>
+              </div>
+            </div>
+
+            <!-- Item 3: CAD -->
+            <div class="port-item cad bg-[#FAFAFA] rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all group">
+              <div class="h-48 bg-slate-800 relative flex items-center justify-center p-4">
+                <div class="border border-dashed border-slate-600 w-full h-full rounded flex items-center justify-center text-slate-400 font-mono text-xs">
+                  [Preview CAD: Potongan & Detail Fondasi]
+                </div>
+                <div class="absolute inset-0 bg-brand-dark/80 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
+                  <button onclick="openLightbox('Gambar Detail Struktur AutoCAD', 'Detail potongan fondasi, sloof, dan kolom struktur bangunan.')" class="bg-brand-orange text-white text-xs font-bold px-4 py-2 rounded-lg">
+                    Lihat Detail
+                  </button>
+                </div>
+              </div>
+              <div class="p-6">
+                <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block mb-1">AutoCAD 2D</span>
+                <h4 class="font-bold text-brand-dark text-base">Detail Potongan Struktur Fondasi</h4>
+                <p class="text-xs text-slate-500 mt-2">Detail teknis tulangan pembesian dan sloof skala 1:20.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: ARTIKEL -->
+    <section id="page-artikel" class="page-section">
+      <div class="py-16 bg-[#FAFAFA] border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-2">Edukasi & Edukasi Teknis</h2>
+            <h3 class="text-3xl font-extrabold text-brand-dark">Artikel & Tips Pemetaan / Drafting</h3>
+            <p class="text-slate-600 text-sm mt-2">Panduan praktis seputar penggunaan AutoCAD dan QGIS untuk kebutuhan teknik.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:border-brand-orange transition-all">
+              <div class="flex items-center space-x-3 mb-4">
+                <span class="bg-orange-100 text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Tips AutoCAD</span>
+                <span class="text-xs text-slate-400">28 Oktober 2026</span>
+              </div>
+              <h4 class="text-xl font-bold text-brand-dark mb-3">Pentingnya Standarisasi Layering dalam Gambar Kerja DWG</h4>
+              <p class="text-slate-600 text-xs leading-relaxed mb-6">
+                Penerapan nama layer, warna, dan lineweight yang konsisten sangat penting agar berkas CAD mudah dibaca oleh tim kontraktor maupun perencana di lapangan...
+              </p>
+              <button onclick="readArticle('Pentingnya Standarisasi Layering dalam Gambar Kerja DWG', 'Layering yang terorganisir memungkinkan konversi skala otomatis dan mempermudah pencetakan gambar teknik tanpa gangguan ketebalan garis yang salah.')" class="text-xs font-bold text-brand-orange hover:underline">
+                Baca Selengkapnya &rarr;
+              </button>
+            </article>
+
+            <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:border-brand-dark transition-all">
+              <div class="flex items-center space-x-3 mb-4">
+                <span class="bg-slate-200 text-brand-dark text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Panduan GIS</span>
+                <span class="text-xs text-slate-400">25 Oktober 2026</span>
+              </div>
+              <h4 class="text-xl font-bold text-brand-dark mb-3">Cara Konversi Data Koordinat ke QGIS untuk Peta Topografi</h4>
+              <p class="text-slate-600 text-xs leading-relaxed mb-6">
+                Langkah-langkah mengimpor data titik koordinat hasil pengukuran lapangan (CSV/Excel) ke dalam software QGIS untuk membentuk kontur wilayah...
+              </p>
+              <button onclick="readArticle('Cara Konversi Data Koordinat ke QGIS', 'Mengubah data tabular koordinat X, Y, Z menjadi shapefile vektor merupakan fondasi dasar sebelum melakukan analisis kelerengan tanah.')" class="text-xs font-bold text-brand-dark hover:underline">
+                Baca Selengkapnya &rarr;
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: KONTAK & ORDER FORM -->
+    <section id="page-kontak" class="page-section">
+      <div class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-2">Konsultasi & Pemesanan</h2>
+            <h3 class="text-3xl font-extrabold text-brand-dark">Hubungi Kami / Pengajuan Proyek</h3>
+            <p class="text-slate-600 text-sm mt-2">Isi formulir di bawah ini atau hubungi langsung via WhatsApp untuk respon cepat.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <!-- Quick Contact Info -->
+            <div class="md:col-span-5 bg-brand-dark text-white rounded-2xl p-8 space-y-6">
+              <h4 class="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-3">Informasi Kontak</h4>
+              
+              <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
+                  <i class="fas fa-user text-sm"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 uppercase">Penyedia Jasa</span>
+                  <span class="text-sm font-semibold text-white">Muhammad Ariel Al Hasbi</span>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i class="fab fa-whatsapp text-sm"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 uppercase">WhatsApp Langsung</span>
+                  <a href="https://wa.me/6281234567890" target="_blank" class="text-sm font-semibold text-emerald-400 hover:underline">+62 812-3456-7890</a>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                  <i class="fas fa-file-alt text-sm"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 uppercase">Format Berkas Diterima</span>
+                  <span class="text-xs text-slate-300 font-mono">DWG, SHP, PDF, JPG, SKP, ZIP</span>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-slate-800">
+                <p class="text-xs text-slate-400">
+                  Konsultasi awal dan peninjauan sketsa proyek tidak dikenakan biaya.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Order Form -->
+            <div class="md:col-span-7 bg-[#FAFAFA] rounded-2xl border border-slate-200 p-8 shadow-sm">
+              <form id="project-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+                  <input type="text" id="form-name" required placeholder="Contoh: Budi Santoso" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Layanan</label>
+                    <select id="form-category" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                      <option>Gambar Kerja 2D AutoCAD</option>
+                      <option>Pemetaan & GIS QGIS</option>
+                      <option>Konsultasi / Lainnya</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp</label>
+                    <input type="tel" id="form-phone" required placeholder="08123456789" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Ringkas Proyek</label>
+                  <textarea id="form-desc" rows="3" required placeholder="Jelaskan kebutuhan gambar/peta, ukuran lahan, atau spesifikasi revisi..." class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-orange focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Unggah Sketsa / Berkas Awal (Opsional)</label>
+                  <input type="file" class="w-full text-xs text-slate-500 bg-white border border-slate-300 rounded-lg p-2 cursor-pointer">
+                  <span class="text-[10px] text-slate-400 mt-1 block">Mendukung PDF, JPG, ZIP, DWG.</span>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-white font-bold py-3 rounded-xl text-xs transition-all shadow-md flex items-center justify-center space-x-2">
+                  <i class="fab fa-whatsapp text-sm"></i>
+                  <span>Kirim via WhatsApp Direct</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Muhammad%20Ariel,%20saya%20ingin%20konsultasi%20mengenai%20jasa%20AutoCAD/QGIS" target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-110">
+    <i class="fab fa-whatsapp text-2xl"></i>
+  </a>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 relative">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+      <h4 id="lightbox-title" class="font-bold text-slate-900 text-lg mb-2"></h4>
+      <p id="lightbox-desc" class="text-xs text-slate-600 leading-relaxed mb-6"></p>
+      <div class="bg-slate-100 rounded-xl p-8 text-center text-slate-400 font-mono text-xs border border-dashed border-slate-300">
+        [Tampilan Resolusi Tinggi Hasil Ekspor DWG / Peta QGIS]
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-dark text-white border-t border-slate-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <span class="font-bold text-lg text-white">ARIEL<span class="text-brand-orange">.CAD&GIS</span></span>
+          <p class="text-xs text-slate-400 mt-2">Layanan penggambaran teknis AutoCAD 2D dan analisis spasial QGIS profesional.</p>
+        </div>
+        <div>
+          <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">Navigasi</h5>
+          <div class="flex flex-col space-y-1.5 text-xs text-slate-400">
+            <button onclick="switchPage('home')" class="hover:text-brand-orange text-left">Home</button>
+            <button onclick="switchPage('profil')" class="hover:text-brand-orange text-left">Profil Specialist</button>
+            <button onclick="switchPage('layanan')" class="hover:text-brand-orange text-left">Paket Biaya</button>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">Kontak Studio</h5>
+          <p class="text-xs text-slate-400">Muhammad Ariel Al Hasbi</p>
+          <p class="text-xs text-emerald-400 font-mono mt-1">WhatsApp: +62 812-3456-7890</p>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+        &copy; 2026 Muhammad Ariel Al Hasbi. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+  <script>
+    // Page Switcher Navigation
+    function switchPage(pageId) {
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+      
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      const navBtns = document.querySelectorAll('.nav-btn');
+      navBtns.forEach(btn => btn.classList.remove('active'));
+
+      const activeNav = document.getElementById('nav-' + pageId);
+      if (activeNav) {
+        activeNav.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Close mobile menu if open
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Estimator Calculation Logic
+    function calculateTotal() {
+      const price = parseInt(document.getElementById('calc-service').value);
+      const qty = parseInt(document.getElementById('calc-qty').value) || 1;
+      const total = price * qty;
+      document.getElementById('calc-result').innerText = 'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    function orderFromCalc() {
+      const total = document.getElementById('calc-result').innerText;
+      const text = encodeURIComponent(`Halo Muhammad Ariel, saya ingin memesan layanan dengan estimasi total: ${total}`); window.open(`https://wa.me/6281234567890?text=${text}`, '_blank');
+    }
+
+    // Portfolio Filter Logic
+    function filterPortfolio(category) {
+      const items = document.querySelectorAll('.port-item');
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Lightbox Modal Functions
+    function openLightbox(title, desc) {
+      document.getElementById('lightbox-title').innerText = title;
+      document.getElementById('lightbox-desc').innerText = desc;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Article Reader
+    function readArticle(title, content) {
+      openLightbox(title, content);
+    }
+
+    // Form Submit Handler -> WhatsApp Redirect
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value;
+      const category = document.getElementById('form-category').value;
+      const phone = document.getElementById('form-phone').value;
+      const desc = document.getElementById('form-desc').value;
+
+      const message = `Halo Muhammad Ariel,%0ANama: ${encodeURIComponent(name)}%0ANo HP: ${encodeURIComponent(phone)}\%0ALayanan:${encodeURIComponent(category)}%0ADeskripsi Proyek: ${encodeURIComponent(desc)}`; window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+    }
+  </script>
+</body>
+</html>
